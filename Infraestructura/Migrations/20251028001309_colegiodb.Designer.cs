@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Infraestructura.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20251027030938_nose")]
-    partial class nose
+    [Migration("20251028001309_colegiodb")]
+    partial class colegiodb
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -194,11 +194,13 @@ namespace Infraestructura.Migrations
 
                     b.Property<string>("Apellidos")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
 
                     b.Property<bool>("EsActivo")
                         .HasColumnType("bit");
@@ -211,19 +213,28 @@ namespace Infraestructura.Migrations
 
                     b.Property<string>("Nombres")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("PasswordHash")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Telefono")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<DateTime?>("UltimoAcceso")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("Telefono")
+                        .IsUnique()
+                        .HasFilter("[Telefono] IS NOT NULL");
 
                     b.ToTable("Usuarios");
                 });
@@ -260,6 +271,9 @@ namespace Infraestructura.Migrations
                     b.Property<string>("EstadoSocio")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("FechaAfiliacion")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Profesion")
                         .IsRequired()

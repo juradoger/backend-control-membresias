@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Infraestructura.Migrations
 {
     /// <inheritdoc />
-    public partial class nose : Migration
+    public partial class colegiodb : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -43,11 +43,11 @@ namespace Infraestructura.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Nombres = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Apellidos = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Nombres = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    Apellidos = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    Email = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: false),
                     PasswordHash = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Telefono = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Telefono = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: true),
                     ImagenPerfil = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     EsActivo = table.Column<bool>(type: "bit", nullable: false),
                     FechaRegistro = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -90,7 +90,8 @@ namespace Infraestructura.Migrations
                     CedulaIdentidad = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Profesion = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Direccion = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    EstadoSocio = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    EstadoSocio = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    FechaAfiliacion = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -230,6 +231,19 @@ namespace Infraestructura.Migrations
                 table: "Socios",
                 column: "UsuarioId",
                 unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Usuarios_Email",
+                table: "Usuarios",
+                column: "Email",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Usuarios_Telefono",
+                table: "Usuarios",
+                column: "Telefono",
+                unique: true,
+                filter: "[Telefono] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
                 name: "IX_UsuariosRoles_RoleId",

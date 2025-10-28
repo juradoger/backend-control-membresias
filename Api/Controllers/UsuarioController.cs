@@ -28,8 +28,15 @@ namespace Api.Controllers
         [HttpPost("registrar")]
         public async Task<IActionResult> Registrar([FromBody] UserCreateDTO dto)
         {
-            var result = await _registrarUsuario.Ejecutar(dto);
-            return Ok(result);
+            try
+            {
+                var result = await _registrarUsuario.Ejecutar(dto);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { mensaje = ex.Message });
+            }
         }
 
         [HttpPost("login")]
@@ -54,8 +61,15 @@ namespace Api.Controllers
         [HttpPut("actualizar/{id}")]
         public async Task<IActionResult> Actualizar(Guid id, [FromForm] string nombres, string apellidos, string email, string telefono, IFormFile? imagen)
         {
-            await _actualizarPerfil.Ejecutar(id, nombres, apellidos, email, telefono, imagen);
-            return Ok(new { mensaje = "Perfil actualizado correctamente" });
+            try
+            {
+                await _actualizarPerfil.Ejecutar(id, nombres, apellidos, email, telefono, imagen);
+                return Ok(new { mensaje = "Perfil actualizado correctamente" });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { mensaje = ex.Message });
+            }
         }
 
         [HttpGet]

@@ -94,6 +94,17 @@ namespace Infraestructura.Data
             modelBuilder.Entity<Pagos>()
                 .Property(p => p.Monto)
                 .HasPrecision(18, 2);
+
+            // ============================================================
+            // 8️⃣ ÍNDICES ÚNICOS
+            // ============================================================
+            modelBuilder.Entity<User>()
+                .HasIndex(u => u.Email)
+                .IsUnique();
+
+            modelBuilder.Entity<User>()
+                .HasIndex(u => u.Telefono)
+                .IsUnique();
         }
     }
 }

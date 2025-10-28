@@ -1,12 +1,13 @@
-﻿using Dominio.Entities;
-using Dominio.Interfaces;
-using Microsoft.Extensions.Configuration;
-using Microsoft.IdentityModel.Tokens;
-using System;
+﻿using System;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
+using Dominio.Entities;
+using Dominio.Interfaces;
+using Microsoft.Extensions.Configuration;
+using Microsoft.IdentityModel.Tokens;
 
 namespace Infraestructura.Servicios
 {
@@ -37,7 +38,8 @@ namespace Infraestructura.Servicios
         // 🔐 Generar token JWT
         public string GenerateJwtToken(User user)
         {
-            var key = Encoding.UTF8.GetBytes(_config["Jwt:Key"]);
+            var keyString = _config["Jwt:Key"] ?? throw new InvalidOperationException("JWT Key not configured");
+            var key = Encoding.UTF8.GetBytes(keyString);
             var claims = new[]
             {
                 new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
@@ -55,6 +57,21 @@ namespace Infraestructura.Servicios
             );
 
             return new JwtSecurityTokenHandler().WriteToken(token);
+        }
+
+        // 🛡️ Validar fortaleza de contraseña
+        public bool IsValidPassword(string password)
+        {
+            if (string.IsNullOrEmpty(password) || password.Length < 8)
+                return false;
+
+            // Al menos una mayúscula, una minúscula, un número y un caracter especial
+            var hasUpper = Regex.IsMatch(password, @"[A-Z]");
+            var hasLower = Regex.IsMatch(password, @"[a-z]");
+            var hasDigit = Regex.IsMatch(password, @"[0-9]");
+            var hasSpecial = Regex.IsMatch(password, @"[^a-zA-Z0-9]");
+
+            return hasUpper && hasLower && hasDigit && hasSpecial;
         }
     }
 }

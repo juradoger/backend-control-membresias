@@ -34,8 +34,15 @@ namespace Api.Controllers
         [HttpPost("registrar")]
         public async Task<IActionResult> Registrar([FromBody] SocioCreateDTO dto)
         {
-            var socio = await _registrarSocio.Ejecutar(dto);
-            return Ok(socio);
+            try
+            {
+                var socio = await _registrarSocio.Ejecutar(dto);
+                return Ok(socio);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { mensaje = ex.Message });
+            }
         }
 
         [HttpGet("listar")]

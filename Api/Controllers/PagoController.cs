@@ -28,8 +28,15 @@ namespace Api.Controllers
         [HttpPost("registrar")]
         public async Task<IActionResult> Registrar([FromBody] PagoCreateDTO dto)
         {
-            var pago = await _registrar.Ejecutar(dto);
-            return Ok(pago);
+            try
+            {
+                var pago = await _registrar.Ejecutar(dto);
+                return Ok(pago);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { mensaje = ex.Message });
+            }
         }
 
         [HttpGet("listar")]

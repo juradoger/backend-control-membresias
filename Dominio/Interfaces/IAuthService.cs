@@ -1,9 +1,9 @@
-﻿using Dominio.Entities;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Dominio.Entities;
 
 namespace Dominio.Interfaces
 {
@@ -12,6 +12,7 @@ namespace Dominio.Interfaces
         string HashPassword(string password);
         bool VerifyPassword(string password, string hashedPassword);
         string GenerateJwtToken(User user);
+        bool IsValidPassword(string password);
     }
 }
 

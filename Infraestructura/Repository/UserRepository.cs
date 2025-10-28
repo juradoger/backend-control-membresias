@@ -21,6 +21,9 @@ namespace Infraestructura.Repository
         public async Task<bool> ExistsByEmailAsync(string email)
             => await _context.Usuarios.AnyAsync(u => u.Email == email);
 
+        public async Task<bool> ExistsByTelefonoAsync(string telefono)
+            => await _context.Usuarios.AnyAsync(u => u.Telefono == telefono);
+
         public async Task<User?> GetByIdWithRolesAsync(Guid id)
             => await _context.Usuarios.Include(u => u.Roles).ThenInclude(ur => ur.Role)
                                       .FirstOrDefaultAsync(u => u.Id == id);

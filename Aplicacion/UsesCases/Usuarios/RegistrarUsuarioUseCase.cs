@@ -20,8 +20,15 @@ namespace Aplicacion.UseCases.Usuarios
 
         public async Task<UserResponseDTO> Ejecutar(UserCreateDTO dto)
         {
+            // Validar fortaleza de contraseña
+            if (!_authService.IsValidPassword(dto.Password))
+                throw new Exception("La contraseña debe tener al menos 8 caracteres, incluyendo una mayúscula, una minúscula, un número y un caracter especial.");
+
             if (await _unitOfWork.Usuarios.ExistsByEmailAsync(dto.Email))
-                throw new Exception("El correo ya está registrado.");
+                throw new Exception("El usuario ya está registrado con ese correo electrónico.");
+
+            if (!string.IsNullOrEmpty(dto.Telefono) && await _unitOfWork.Usuarios.ExistsByTelefonoAsync(dto.Telefono))
+                throw new Exception("El usuario ya está registrado con ese teléfono.");
 
             var user = _mapper.Map<User>(dto);
             user.PasswordHash = _authService.HashPassword(dto.Password);

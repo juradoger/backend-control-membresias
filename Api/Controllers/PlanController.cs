@@ -31,8 +31,15 @@ namespace Api.Controllers
         [HttpPost("crear")]
         public async Task<IActionResult> Crear([FromBody] PlanCreateDTO dto)
         {
-            var plan = await _crearPlan.Ejecutar(dto);
-            return Ok(plan);
+            try
+            {
+                var plan = await _crearPlan.Ejecutar(dto);
+                return Ok(plan);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { mensaje = ex.Message });
+            }
         }
 
         [HttpGet("listar")]
